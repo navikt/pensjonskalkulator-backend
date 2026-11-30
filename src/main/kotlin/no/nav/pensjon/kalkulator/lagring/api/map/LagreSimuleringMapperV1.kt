@@ -73,8 +73,7 @@ object LagreSimuleringMapperV1 {
             afpTillegg = source.afpTillegg ?: 0,
             saertillegg = source.saertillegg ?: 0,
             afpGrad = source.afpGrad ?: 0,
-            erAvkortet = source.erAvkortet ?: false,
-            fremtidigePensjonspoeng = source.fremtidigePensjonspoeng ?: 0.0
+            erAvkortet = source.erAvkortet ?: false
         )
 
     private fun serviceberegning(source: LagreServiceberegningDto) =
