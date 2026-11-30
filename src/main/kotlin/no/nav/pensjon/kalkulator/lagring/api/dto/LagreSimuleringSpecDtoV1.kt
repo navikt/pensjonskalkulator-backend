@@ -59,7 +59,8 @@ data class LagreTidsbegrensetOffentligAfpDto(
     val afpTillegg: Int?,
     val saertillegg: Int?,
     val afpGrad: Int?,
-    val erAvkortet: Boolean?
+    val erAvkortet: Boolean?,
+    val fremtidigePensjonspoeng: Double? = null
 )
 
 data class LagreServiceberegningDto(
