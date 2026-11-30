@@ -102,8 +102,7 @@ object OpprettBrevDtoV1Mapper {
             afpTillegg = source.afpTillegg,
             saertillegg = source.saertillegg,
             afpGrad = source.afpGrad,
-            erAvkortet = source.erAvkortet,
-            fremtidigePensjonspoeng = source.fremtidigePensjonspoeng
+            erAvkortet = source.erAvkortet
         )
 
     private fun mapToPrivatAfpDto(source: LagreAfpPrivat) = AfpPrivatBrevDtoV1(

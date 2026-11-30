@@ -182,7 +182,6 @@ class LagreSimuleringMapperTest : ShouldSpec({
                         saertillegg = 0,
                         afpGrad = 100,
                         erAvkortet = false,
-                        fremtidigePensjonspoeng = 1.5,
                     ),
                 ),
             )
@@ -207,7 +206,6 @@ class LagreSimuleringMapperTest : ShouldSpec({
                 saertillegg = 0,
                 afpGrad = 100,
                 erAvkortet = false,
-                fremtidigePensjonspoeng = 1.5,
             ),
         )
     }
