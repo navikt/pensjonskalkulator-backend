@@ -66,8 +66,7 @@ data class TidsbegrensetOffentligAfpBrevDtoV1(
     val afpTillegg: Int,
     val saertillegg: Int,
     val afpGrad: Int,
-    val erAvkortet: Boolean,
-    val fremtidigePensjonspoeng: Double
+    val erAvkortet: Boolean
 )
 
 data class AfpPrivatBrevDtoV1(

@@ -178,7 +178,6 @@ class SkribentenClientTest : ShouldSpec({
                 saertillegg = 0,
                 afpGrad = 100,
                 erAvkortet = false,
-                fremtidigePensjonspoeng = 1.5,
             ),
         )
     }
