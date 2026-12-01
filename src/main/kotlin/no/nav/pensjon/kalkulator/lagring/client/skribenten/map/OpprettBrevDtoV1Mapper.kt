@@ -76,8 +76,7 @@ object OpprettBrevDtoV1Mapper {
 
     private fun mapToAfpOffentligLivsvarigSimuleringDto(source: LagreAfpOffentligLivsvarigSimulering) =
         AfpOffentligLivsvarigSimuleringBrevDtoV1(
-            vedGradertUttak = source.vedGradertUttak?.let(::mapToLivsvarigOffentligAfpDto),
-            vedHeltUttak = source.vedHeltUttak?.let(::mapToLivsvarigOffentligAfpDto),
+            beloep = mapToLivsvarigOffentligAfpDto(source.beloep),
             beskrivelse = source.beskrivelse,
         )
 

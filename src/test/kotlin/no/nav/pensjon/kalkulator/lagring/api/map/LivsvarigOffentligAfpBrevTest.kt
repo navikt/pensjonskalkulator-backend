@@ -1,5 +1,6 @@
 package no.nav.pensjon.kalkulator.lagring.api.map
 
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.ShouldSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -8,33 +9,35 @@ import no.nav.pensjon.kalkulator.lagring.api.dto.LagreSimuleringSpecDtoV1
 import no.nav.pensjon.kalkulator.lagring.api.dto.LagreVilkaarsproevingsresultatDto
 import no.nav.pensjon.kalkulator.lagring.client.skribenten.dto.SimuleringBrevDtoV1
 import no.nav.pensjon.kalkulator.lagring.client.skribenten.map.OpprettBrevDtoV1Mapper
+import tools.jackson.databind.DatabindException
 import tools.jackson.databind.json.JsonMapper
 
 class LivsvarigOffentligAfpBrevTest : ShouldSpec({
     val mapper = JsonMapper.builder().findAndAddModules().build()
     val beskrivelse = "AFP-beløpet er hentet fra <Statens pensjonskasse>."
 
+    should("avvise livsvarig AFP uten beloep") {
+        shouldThrow<DatabindException> {
+            mapper.readValue("""{"beskrivelse":"$beskrivelse"}""", LagreAfpOffentligLivsvarigSimuleringDto::class.java)
+        }
+    }
+
     listOf(
-        "bare beskrivelse" to """{"beskrivelse":"$beskrivelse"}""",
-        "eksplisitt null i uttaksfeltene" to
-                """{"vedGradertUttak":null,"vedHeltUttak":null,"beskrivelse":"$beskrivelse"}""",
+        "beloep og beskrivelse" to """
+            {
+                "beloep":{"alderAar":65,"aarligBeloep":100164,"maanedligBeloep":8347},
+                "beskrivelse":"$beskrivelse"
+            }
+        """,
         "null kroner" to """
             {
-                "vedHeltUttak":{"alderAar":65,"aarligBeloep":0,"maanedligBeloep":0},
+                "beloep":{"alderAar":65,"aarligBeloep":0,"maanedligBeloep":0},
                 "beskrivelse":"$beskrivelse"
             }
         """,
-        "gradert og helt uttak" to """
+        "beloep uten beskrivelse" to """
             {
-                "vedGradertUttak":{"alderAar":62,"aarligBeloep":100164,"maanedligBeloep":8347},
-                "vedHeltUttak":{"alderAar":65,"aarligBeloep":100164,"maanedligBeloep":8347},
-                "beskrivelse":"$beskrivelse"
-            }
-        """,
-        "eksisterende klient uten beskrivelse" to """
-            {
-                "vedGradertUttak":null,
-                "vedHeltUttak":{"alderAar":65,"aarligBeloep":100164,"maanedligBeloep":8347}
+                "beloep":{"alderAar":65,"aarligBeloep":100164,"maanedligBeloep":8347}
             }
         """,
     ).forEach { (scenario, json) ->
