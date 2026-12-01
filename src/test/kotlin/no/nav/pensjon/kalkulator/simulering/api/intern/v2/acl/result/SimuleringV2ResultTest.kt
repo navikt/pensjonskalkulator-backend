@@ -52,6 +52,7 @@ class SimuleringV2ResultTest : ShouldSpec({
                 problem = null
             ),
             naavaerendeAlderAar = 65,
+            oevreAlderAar = { error("Skal ikke hente øvre alder for tom AFP-liste") },
             logViewerUrl = "https://example.org"
         ) shouldBe SimuleringV2Result(
             alderspensjonListe = listOf(expectedAlderspensjon()),

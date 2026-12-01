@@ -2,6 +2,20 @@ package no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.result
 
 object SimuleringResultAdjuster {
 
+    fun justerLivsvarigOffentligAfpListe(
+        pensjonListe: List<SimuleringV2AldersbestemtUtbetaling>,
+        oevreAlderAar: () -> Int
+    ): List<SimuleringV2AldersbestemtUtbetaling> {
+        if (pensjonListe.isEmpty()) return pensjonListe
+
+        val sortertListe = pensjonListe.sortedBy { it.alderAar }
+        val sluttalder = oevreAlderAar()
+
+        return (sortertListe.first().alderAar..sluttalder).map { alder ->
+            sortertListe.last { it.alderAar <= alder }.copy(alderAar = alder)
+        }
+    }
+
     /**
      * Assign a pension with age 0 to the current age or remove it from the list if the current age already exists.
      */

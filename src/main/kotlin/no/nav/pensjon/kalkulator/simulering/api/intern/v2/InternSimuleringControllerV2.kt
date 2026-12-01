@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses
 import jakarta.servlet.http.HttpServletRequest
 import mu.KotlinLogging
 import no.nav.pensjon.kalkulator.common.api.ControllerBase
+import no.nav.pensjon.kalkulator.person.PersonService
 import no.nav.pensjon.kalkulator.simulering.SimuleringService
 import no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.result.SimuleringV2Result
 import no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.spec.SimuleringV2Spec
@@ -24,6 +25,7 @@ class InternSimuleringControllerV2(
     private val service: SimuleringService,
     private val traceAid: TraceAid,
     private val jsonMapper: JsonMapper,
+    private val personService: PersonService,
     @Value($$"${pkb.logviewer.url}") private val logViewerUrl: String
 ) : ControllerBase(traceAid) {
 
@@ -77,6 +79,7 @@ class InternSimuleringControllerV2(
             val resultDto: SimuleringV2Result = SimuleringV2Result.transferable(
                 source = result,
                 naavaerendeAlderAar = result.alderAar ?: 0,
+                oevreAlderAar = { personService.getPerson().pensjoneringAldre.oevreAlder.aar },
                 logViewerUrl = logViewerUrl()
             ).also {
                 log.debug { "Simulering respons ${jsonMapper.writeValueAsRedactedString(it)}" }
