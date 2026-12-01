@@ -53,7 +53,7 @@ class InternSimuleringControllerV2Test : ShouldSpec({
                     logViewerUrl = "https://example.org"
                 )
 
-                val response = controller.simulerPensjon(spec)
+                val response = controller.simulerPensjon(spec, request = mockk())
 
                 response.statusCode shouldBe HttpStatus.OK
                 response.body?.livsvarigOffentligAfpListe shouldBe (62..oevreAlder.aar).map { alder ->
@@ -80,7 +80,7 @@ class InternSimuleringControllerV2Test : ShouldSpec({
                 logViewerUrl = "https://example.org"
             )
 
-            val response = controller.simulerPensjon(spec)
+            val response = controller.simulerPensjon(spec, request = mockk())
 
             response.statusCode shouldBe if (problem == null) HttpStatus.OK else HttpStatus.NOT_FOUND
             response.body?.livsvarigOffentligAfpListe shouldBe emptyList()
