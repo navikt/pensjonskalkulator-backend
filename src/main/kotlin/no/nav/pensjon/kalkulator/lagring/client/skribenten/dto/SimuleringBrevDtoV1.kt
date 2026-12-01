@@ -36,8 +36,8 @@ data class AfpPrivatSimuleringBrevDtoV1(
 )
 
 data class AfpOffentligLivsvarigSimuleringBrevDtoV1(
-    val vedGradertUttak: LivsvarigOffentligAfpBrevDtoV1?,
-    val vedHeltUttak: LivsvarigOffentligAfpBrevDtoV1,
+    val beloep: LivsvarigOffentligAfpBrevDtoV1,
+    val beskrivelse: String?,
 )
 
 data class AlderspensjonBrevDtoV1(
