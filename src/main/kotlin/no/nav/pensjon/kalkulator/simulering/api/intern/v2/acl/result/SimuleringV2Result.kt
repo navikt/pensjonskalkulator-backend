@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.constraints.NotNull
 import no.nav.pensjon.kalkulator.simulering.*
 import no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.result.SimuleringResultAdjuster.justerAlderspensjonListe
+import no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.result.SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe
 import no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.result.SimuleringResultAdjuster.justerPrivatAfpListe
 
 @JsonInclude(NON_NULL)
@@ -50,7 +51,12 @@ data class SimuleringV2Result(
     val logViewerUrl: String? = null
 ) {
     companion object {
-        fun transferable(source: SimuleringResult, naavaerendeAlderAar: Int, logViewerUrl: String?) =
+        fun transferable(
+            source: SimuleringResult,
+            naavaerendeAlderAar: Int,
+            oevreAlderAar: () -> Int,
+            logViewerUrl: String?
+        ) =
             SimuleringV2Result(
                 alderspensjonListe = source.alderspensjonListe.map(SimuleringV2Alderspensjon::transferable)
                     .let { justerAlderspensjonListe(pensjonListe = it, naavaerendeAlderAar) },
@@ -58,7 +64,9 @@ data class SimuleringV2Result(
                 maanedligAlderspensjonForKnekkpunkter = source.maanedligAlderspensjonForKnekkpunkter?.let(
                     SimuleringV2MaanedligAlderspensjonForKnekkpunkter::transferable
                 ),
-                livsvarigOffentligAfpListe = source.livsvarigOffentligAfpListe.map(SimuleringV2AldersbestemtUtbetaling::transferable),
+                livsvarigOffentligAfpListe = source.livsvarigOffentligAfpListe
+                    .map(SimuleringV2AldersbestemtUtbetaling::transferable)
+                    .let { justerLivsvarigOffentligAfpListe(pensjonListe = it, oevreAlderAar) },
                 tidsbegrensetOffentligAfp = source.tidsbegrensetOffentligAfp?.let(SimuleringV2TidsbegrensetOffentligAfp::transferable),
                 serviceberegnetAfp = source.serviceberegnetAfp?.let(SimuleringV2ServiceberegnetAfp::transferable),
                 privatAfpListe = source.privatAfpListe.map(SimuleringV2PrivatAfp::transferable)
