@@ -49,7 +49,7 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val resultat = service.hentTjenestepensjonSimulering(spec)
 
         with(resultat) {
-            feilkode shouldBe Feilkode.TP_ORDNING_STOETTES_IKKE
+            feilkode shouldBe FeilkodeFoer1963.TP_ORDNING_STOETTES_IKKE
             relevantTpOrdningListe shouldBe tpOrdninger
             tpNummer shouldBe null
             ordningNavn shouldBe null
@@ -79,7 +79,7 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val resultat = service.hentTjenestepensjonSimulering(spec)
 
         with(resultat) {
-            feilkode shouldBe Feilkode.TP_ORDNING_STOETTES_IKKE
+            feilkode shouldBe FeilkodeFoer1963.TP_ORDNING_STOETTES_IKKE
             relevantTpOrdningListe shouldBe tpOrdninger
         }
 
@@ -106,7 +106,7 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val resultat = service.hentTjenestepensjonSimulering(spec)
 
         with(resultat) {
-            feilkode shouldBe Feilkode.TP_ORDNING_STOETTES_IKKE
+            feilkode shouldBe FeilkodeFoer1963.TP_ORDNING_STOETTES_IKKE
             relevantTpOrdningListe shouldBe tpOrdninger
         }
 
@@ -133,7 +133,7 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val resultat = service.hentTjenestepensjonSimulering(spec)
 
         with(resultat) {
-            feilkode shouldBe Feilkode.TP_ORDNING_STOETTES_IKKE
+            feilkode shouldBe FeilkodeFoer1963.TP_ORDNING_STOETTES_IKKE
             relevantTpOrdningListe shouldBe tpOrdninger
         }
 
@@ -160,7 +160,7 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val resultat = service.hentTjenestepensjonSimulering(spec)
 
         with(resultat) {
-            feilkode shouldBe Feilkode.TP_ORDNING_STOETTES_IKKE
+            feilkode shouldBe FeilkodeFoer1963.TP_ORDNING_STOETTES_IKKE
             relevantTpOrdningListe shouldBe tpOrdninger
         }
 

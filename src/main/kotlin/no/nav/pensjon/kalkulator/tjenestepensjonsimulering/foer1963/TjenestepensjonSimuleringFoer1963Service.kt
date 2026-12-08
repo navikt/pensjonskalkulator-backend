@@ -20,7 +20,7 @@ class TjenestepensjonSimuleringFoer1963Service(
     ): OffentligTjenestepensjonSimuleringFoer1963Resultat =
         if (tjenestepensjonsordningStoettesIkke(spec))
             OffentligTjenestepensjonSimuleringFoer1963Resultat(
-                feilkode = Feilkode.TP_ORDNING_STOETTES_IKKE,
+                feilkode = FeilkodeFoer1963.TP_ORDNING_STOETTES_IKKE,
                 relevantTpOrdningListe = forholdskilde.tjenestepensjonsforhold(pid = pidGetter.pid()).tpOrdninger
             )
         else
