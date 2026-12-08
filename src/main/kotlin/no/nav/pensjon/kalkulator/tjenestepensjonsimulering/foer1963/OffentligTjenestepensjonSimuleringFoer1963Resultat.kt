@@ -6,7 +6,7 @@ data class OffentligTjenestepensjonSimuleringFoer1963Resultat(
     val tpNummer: String? = null,
     val ordningNavn: String? = null,
     val utbetalingsperiodeListe: List<UtbetalingsperiodeResultat> = emptyList(),
-    val feilkode: Feilkode? = null,
+    val feilkode: FeilkodeFoer1963? = null,
     val relevantTpOrdningListe: List<String>? = emptyList()
 )
 
@@ -26,7 +26,7 @@ enum class YtelsestypeFoer1963{
     UNKNOWN
 }
 
-enum class Feilkode {
+enum class FeilkodeFoer1963 {
     TEKNISK_FEIL,
     KAN_IKKE_SIMULERES,
     BEREGNING_GIR_NULL_UTBETALING,
