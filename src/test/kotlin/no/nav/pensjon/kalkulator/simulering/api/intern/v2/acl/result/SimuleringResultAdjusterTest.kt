@@ -6,6 +6,57 @@ import io.kotest.matchers.shouldBe
 
 class SimuleringResultAdjusterTest : ShouldSpec({
 
+    context("justerLivsvarigOffentligAfpListe") {
+        should("beholde tom liste uten å kreve øvre alder") {
+            SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(emptyList()) {
+                error("Skal ikke hente øvre alder for tom AFP-liste")
+            } shouldBe emptyList()
+        }
+
+        should("videreføre første utbetaling til og med øvre alder") {
+            val pensjon = SimuleringV2AldersbestemtUtbetaling(62, 120000, 10000)
+
+            SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(pensjon)) { 76 } shouldBe
+                    (62..76).map { pensjon.copy(alderAar = it) }
+        }
+
+        should("beholde første utbetaling og videreføre andre utbetaling") {
+            val foerste = SimuleringV2AldersbestemtUtbetaling(62, 60000, 10000)
+            val andre = SimuleringV2AldersbestemtUtbetaling(63, 132000, 11000)
+
+            SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(foerste, andre)) { 75 } shouldBe
+                    listOf(foerste) + (63..75).map { andre.copy(alderAar = it) }
+        }
+
+        should("fylle mellomliggende aldre med siste kjente utbetaling uavhengig av rekkefølge") {
+            val foerste = SimuleringV2AldersbestemtUtbetaling(62, 120000, 10000)
+            val andre = SimuleringV2AldersbestemtUtbetaling(65, 132000, 11000)
+
+            SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(andre, foerste)) { 67 } shouldBe
+                    (62..64).map { foerste.copy(alderAar = it) } +
+                    (65..67).map { andre.copy(alderAar = it) }
+        }
+
+        should("ikke returnere aldre over øvre alder") {
+            val pensjon = SimuleringV2AldersbestemtUtbetaling(75, 120000, 10000)
+
+            SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(pensjon)) { 75 } shouldBe listOf(pensjon)
+            SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(pensjon)) { 74 } shouldBe emptyList()
+        }
+
+        should("hente øvre alder kun én gang når listen inneholder utbetalinger") {
+            var antallKall = 0
+            val pensjon = SimuleringV2AldersbestemtUtbetaling(62, 120000, 10000)
+
+            SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(pensjon)) {
+                antallKall++
+                75
+            } shouldBe (62..75).map { pensjon.copy(alderAar = it) }
+
+            antallKall shouldBe 1
+        }
+    }
+
     context("justerAlderspensjonListe") {
         context("alder 0 år er i listen, nåværende alder er ikke i listen") {
             should("erstatte alder 0 med nåværende alder") {
