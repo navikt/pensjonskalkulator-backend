@@ -20,7 +20,7 @@ import no.nav.pensjon.kalkulator.simulering.Utenlandsopphold
 import no.nav.pensjon.kalkulator.tech.security.ingress.PidGetter
 import no.nav.pensjon.kalkulator.tjenestepensjon.Tjenestepensjonsforhold
 import no.nav.pensjon.kalkulator.tjenestepensjon.client.tp.TpTjenestepensjonClient
-import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.fra1963.client.TjenestepensjonSimuleringFoer1963Client
+import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.client.TjenestepensjonSimuleringFoer1963Client
 import no.nav.pensjon.kalkulator.vedtak.LoependeEntitet
 import no.nav.pensjon.kalkulator.vedtak.LoependeUfoeretrygd
 import no.nav.pensjon.kalkulator.vedtak.LoependeVedtakService
@@ -37,23 +37,23 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val tpClient = arrangeTpClient(pid, tpOrdninger)
         val service = TjenestepensjonSimuleringFoer1963Service(
             pidGetter = arrangePidGetter(pid),
-            tjenestepensjonSimuleringClient = mockk(),
-            loependeVedtakService = arrangeLoependeVedtak(
+            simuleringskilde = mockk(),
+            vedtakService = arrangeLoependeVedtak(
                 harUfoeretrygd = false,
                 harTidsbegrensetOffentligAfp = false
             ),
             ekskluderingFacade = arrangeEkskludering(erApoteker = true),
-            tpclient = tpClient
+            forholdskilde = tpClient
         )
 
         val resultat = service.hentTjenestepensjonSimulering(spec)
 
         with(resultat) {
             feilkode shouldBe Feilkode.TP_ORDNING_STOETTES_IKKE
-            relevanteTpOrdninger shouldBe tpOrdninger
-            tpnr shouldBe null
-            navnOrdning shouldBe null
-            utbetalingsperioder shouldBe emptyList()
+            relevantTpOrdningListe shouldBe tpOrdninger
+            tpNummer shouldBe null
+            ordningNavn shouldBe null
+            utbetalingsperiodeListe shouldBe emptyList()
         }
 
         verify { tpClient.tjenestepensjonsforhold(pid) }
@@ -67,20 +67,20 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val tpClient = arrangeTpClient(pid, tpOrdninger)
         val service = TjenestepensjonSimuleringFoer1963Service(
             pidGetter = arrangePidGetter(pid),
-            tjenestepensjonSimuleringClient = mockk(),
-            loependeVedtakService = arrangeLoependeVedtak(
+            simuleringskilde = mockk(),
+            vedtakService = arrangeLoependeVedtak(
                 harUfoeretrygd = true,
                 harTidsbegrensetOffentligAfp = false
             ),
             ekskluderingFacade = arrangeEkskludering(erApoteker = false),
-            tpclient = tpClient
+            forholdskilde = tpClient
         )
 
         val resultat = service.hentTjenestepensjonSimulering(spec)
 
         with(resultat) {
             feilkode shouldBe Feilkode.TP_ORDNING_STOETTES_IKKE
-            relevanteTpOrdninger shouldBe tpOrdninger
+            relevantTpOrdningListe shouldBe tpOrdninger
         }
 
         verify { tpClient.tjenestepensjonsforhold(pid) }
@@ -94,20 +94,20 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val tpClient = arrangeTpClient(pid, tpOrdninger)
         val service = TjenestepensjonSimuleringFoer1963Service(
             pidGetter = arrangePidGetter(pid),
-            tjenestepensjonSimuleringClient = mockk(),
-            loependeVedtakService = arrangeLoependeVedtak(
+            simuleringskilde = mockk(),
+            vedtakService = arrangeLoependeVedtak(
                 harUfoeretrygd = false,
                 harTidsbegrensetOffentligAfp = true
             ),
             ekskluderingFacade = arrangeEkskludering(erApoteker = false),
-            tpclient = tpClient
+            forholdskilde = tpClient
         )
 
         val resultat = service.hentTjenestepensjonSimulering(spec)
 
         with(resultat) {
             feilkode shouldBe Feilkode.TP_ORDNING_STOETTES_IKKE
-            relevanteTpOrdninger shouldBe tpOrdninger
+            relevantTpOrdningListe shouldBe tpOrdninger
         }
 
         verify { tpClient.tjenestepensjonsforhold(pid) }
@@ -121,20 +121,20 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val tpClient = arrangeTpClient(pid, tpOrdninger)
         val service = TjenestepensjonSimuleringFoer1963Service(
             pidGetter = arrangePidGetter(pid),
-            tjenestepensjonSimuleringClient = mockk(),
-            loependeVedtakService = arrangeLoependeVedtak(
+            simuleringskilde = mockk(),
+            vedtakService = arrangeLoependeVedtak(
                 harUfoeretrygd = true,
                 harTidsbegrensetOffentligAfp = true
             ),
             ekskluderingFacade = arrangeEkskludering(erApoteker = false),
-            tpclient = tpClient
+            forholdskilde = tpClient
         )
 
         val resultat = service.hentTjenestepensjonSimulering(spec)
 
         with(resultat) {
             feilkode shouldBe Feilkode.TP_ORDNING_STOETTES_IKKE
-            relevanteTpOrdninger shouldBe tpOrdninger
+            relevantTpOrdningListe shouldBe tpOrdninger
         }
 
         verify { tpClient.tjenestepensjonsforhold(pid) }
@@ -148,20 +148,20 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val tpClient = arrangeTpClient(pid, tpOrdninger)
         val service = TjenestepensjonSimuleringFoer1963Service(
             pidGetter = arrangePidGetter(pid),
-            tjenestepensjonSimuleringClient = mockk(),
-            loependeVedtakService = arrangeLoependeVedtak(
+            simuleringskilde = mockk(),
+            vedtakService = arrangeLoependeVedtak(
                 harUfoeretrygd = true,
                 harTidsbegrensetOffentligAfp = false
             ),
             ekskluderingFacade = arrangeEkskludering(erApoteker = true),
-            tpclient = tpClient
+            forholdskilde = tpClient
         )
 
         val resultat = service.hentTjenestepensjonSimulering(spec)
 
         with(resultat) {
             feilkode shouldBe Feilkode.TP_ORDNING_STOETTES_IKKE
-            relevanteTpOrdninger shouldBe tpOrdninger
+            relevantTpOrdningListe shouldBe tpOrdninger
         }
 
         verify { tpClient.tjenestepensjonsforhold(pid) }
@@ -171,11 +171,11 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val spec = createSpec(foedselsdato = LocalDate.of(1964, 5, 15))
         val pid = Pid("12345678906")
         val expectedResult = OffentligTjenestepensjonSimuleringFoer1963Resultat(
-            tpnr = "TP010",
-            navnOrdning = "Test Ordning",
-            utbetalingsperioder = emptyList(),
+            tpNummer = "TP010",
+            ordningNavn = "Test Ordning",
+            utbetalingsperiodeListe = emptyList(),
             feilkode = null,
-            relevanteTpOrdninger = emptyList()
+            relevantTpOrdningListe = emptyList()
         )
 
         val tjenestepensjonSimuleringClient = mockk<TjenestepensjonSimuleringFoer1963Client>()
@@ -185,13 +185,13 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
 
         val service = TjenestepensjonSimuleringFoer1963Service(
             pidGetter = arrangePidGetter(pid),
-            tjenestepensjonSimuleringClient = tjenestepensjonSimuleringClient,
-            loependeVedtakService = arrangeLoependeVedtak(
+            simuleringskilde = tjenestepensjonSimuleringClient,
+            vedtakService = arrangeLoependeVedtak(
                 harUfoeretrygd = false,
                 harTidsbegrensetOffentligAfp = false
             ),
             ekskluderingFacade = arrangeEkskludering(erApoteker = false),
-            tpclient = mockk()
+            forholdskilde = mockk()
         )
 
         service.hentTjenestepensjonSimulering(spec) shouldBe expectedResult
@@ -203,8 +203,8 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
         val spec = createSpec(foedselsdato = LocalDate.of(1960, 12, 1))
         val pid = Pid("12345678907")
         val expectedResult = OffentligTjenestepensjonSimuleringFoer1963Resultat(
-            tpnr = "TP011",
-            navnOrdning = "Another Ordning"
+            tpNummer = "TP011",
+            ordningNavn = "Another Ordning"
         )
 
         val tjenestepensjonSimuleringClient = mockk<TjenestepensjonSimuleringFoer1963Client>()
@@ -214,13 +214,13 @@ class TjenestepensjonSimuleringFoer1963ServiceTest : ShouldSpec({
 
         val service = TjenestepensjonSimuleringFoer1963Service(
             pidGetter = arrangePidGetter(pid),
-            tjenestepensjonSimuleringClient = tjenestepensjonSimuleringClient,
-            loependeVedtakService = arrangeLoependeVedtak(
+            simuleringskilde = tjenestepensjonSimuleringClient,
+            vedtakService = arrangeLoependeVedtak(
                 harUfoeretrygd = false,
                 harTidsbegrensetOffentligAfp = false
             ),
             ekskluderingFacade = arrangeEkskludering(erApoteker = false),
-            tpclient = mockk()
+            forholdskilde = mockk()
         )
 
         service.hentTjenestepensjonSimulering(spec) shouldBe expectedResult

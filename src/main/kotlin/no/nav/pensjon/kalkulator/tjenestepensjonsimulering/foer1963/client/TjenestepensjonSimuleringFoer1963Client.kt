@@ -1,4 +1,4 @@
-package no.nav.pensjon.kalkulator.tjenestepensjonsimulering.fra1963.client
+package no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.client
 
 import no.nav.pensjon.kalkulator.person.Pid
 import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.OffentligTjenestepensjonSimuleringFoer1963Resultat
@@ -6,8 +6,7 @@ import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.SimuleringOf
 
 interface TjenestepensjonSimuleringFoer1963Client {
     fun hentTjenestepensjonSimulering(
-        request: SimuleringOffentligTjenestepensjonFoer1963Spec,
+        spec: SimuleringOffentligTjenestepensjonFoer1963Spec,
         pid: Pid
     ): OffentligTjenestepensjonSimuleringFoer1963Resultat
-
 }

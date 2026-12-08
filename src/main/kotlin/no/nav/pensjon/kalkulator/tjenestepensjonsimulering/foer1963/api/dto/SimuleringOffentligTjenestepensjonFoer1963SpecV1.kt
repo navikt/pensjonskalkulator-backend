@@ -6,12 +6,13 @@ import no.nav.pensjon.kalkulator.simulering.AfpOrdningType
 import no.nav.pensjon.kalkulator.simulering.SimuleringType
 import no.nav.pensjon.kalkulator.simulering.api.dto.*
 import java.time.LocalDate
-data class SimuleringOffentligTjenestepensjonFoer1963SpecV1(
+
+data class SimuleringOffentligTjenestepensjonFoer1963SpecV1( // NB: Version mismatch w.r.t. endpoint URL
     @field:NotNull val simuleringstype: SimuleringType,
     @field:NotNull val foedselsdato: LocalDate,
     val aarligInntektFoerUttakBeloep: Int?,
     val gradertUttak: PersonligSimuleringGradertUttakSpecV9? = null, // default is helt uttak (100 %)
-    @field:NotNull val heltUttak: PersonligSimuleringHeltUttakSpecV9,
+    @field:NotNull val heltUttak: PersonligSimuleringHeltUttakSpecV9, // NB: Cross-service reference
     val utenlandsperiodeListe: List<PersonligSimuleringUtenlandsperiodeSpecV9>? = null,
     val sivilstand: Sivilstand?,
     val epsHarInntektOver2G: Boolean? = null,
@@ -19,30 +20,5 @@ data class SimuleringOffentligTjenestepensjonFoer1963SpecV1(
     val afpInntektMaanedFoerUttak: Boolean?,
     val afpOrdning: AfpOrdningType? = null,
     @field:NotNull val stillingsprosentOffHeltUttak: String,
-    val stillingsprosentOffGradertUttak: String?,
+    val stillingsprosentOffGradertUttak: String?
 )
-/*
-data class SimuleringOffentligTjenestepensjonFoer1963SpecV2(
-    val simuleringType: SimuleringType,
-    val samtykke: Boolean,
-    val forventetInntekt: Int,
-    val antArInntektOverG: Int,
-    val forsteUttakDato: String,
-    val utg: String,
-    val inntektUnderGradertUttak: Int?,
-    val heltUttakDato: String,
-    val inntektEtterHeltUttak: Int?,
-    val antallArInntektEtterHeltUttak: Int?,
-    val sivilstand: String,
-    val utenlandsopphold: Int?,
-    val sivilstatus: String,
-    val epsPensjon: Boolean,
-    val eps2G: Boolean,
-    val afpOrdning: String?,
-    val afpInntektMndForUttak: Int?,
-    val stillingsprosentOffHeltUttak: String,
-    val stillingsprosentOffGradertUttak: String?,
-    val utenlandsperiodeForSimuleringList: List<UtenlandsoppholdV2>?,
-    val fremtidigInntektList: List<FremtidigInntektDto>?
-)
-*/
