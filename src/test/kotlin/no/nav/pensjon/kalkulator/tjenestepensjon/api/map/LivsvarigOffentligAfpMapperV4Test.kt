@@ -37,7 +37,12 @@ class LivsvarigOffentligAfpMapperV4Test : ShouldSpec({
 
     should("preserve null fields when no AFP scheme exists") {
         LivsvarigOffentligAfpMapperV4.toDtoV4(
-            AfpOffentligLivsvarigResult(null, null, emptyList(), null)
+            AfpOffentligLivsvarigResult(
+                afpInnvilget = null,
+                virkningFom = null,
+                maanedligBeloepListe = emptyList(),
+                sistBenyttetGrunnbeloep = null
+            )
         ) shouldBe LivsvarigOffentligAfpResultV4(null, emptyList(), null, null, null, null, AfpStatus.UKJENT)
     }
 

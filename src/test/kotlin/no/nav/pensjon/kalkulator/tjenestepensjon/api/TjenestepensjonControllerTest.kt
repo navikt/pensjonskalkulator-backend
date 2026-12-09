@@ -163,7 +163,12 @@ class TjenestepensjonControllerTest : FunSpec() {
 
         test("hent livsvarig offentlig AFP uten ordning, versjon 4") {
             every { tjenestepensjonService.hentAfpOffentligLivsvarigDetaljerMedTpOrdning() } returns
-                    AfpOffentligLivsvarigResult(null, null, emptyList(), null)
+                    AfpOffentligLivsvarigResult(
+                        afpInnvilget = null,
+                        virkningFom = null,
+                        maanedligBeloepListe = emptyList(),
+                        sistBenyttetGrunnbeloep = null
+                    )
 
             mvc.perform(get(LIVSVARIG_OFFENTLIG_AFP_URL_V4).with(csrf()))
                 .andExpect(status().isOk())
