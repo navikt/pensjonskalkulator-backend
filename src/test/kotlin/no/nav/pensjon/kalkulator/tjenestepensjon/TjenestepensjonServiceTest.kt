@@ -132,7 +132,7 @@ class TjenestepensjonServiceTest : ShouldSpec({
 
             TjenestepensjonService(client, arrangePid(), mockk(relaxed = true))
                 .hentAfpOffentligLivsvarigDetaljerMedTpOrdning() shouldBe
-                    AfpOffentligLivsvarigResult(null, null, emptyList(), null, afpStatus = AfpStatus.UKJENT)
+                    AfpOffentligLivsvarigResult(null, null, emptyList(), null)
 
             verify(exactly = 1) { client.afpOffentligLivsvarigTpNummerListe(pid) }
             confirmVerified(client)
@@ -152,14 +152,13 @@ class TjenestepensjonServiceTest : ShouldSpec({
             confirmVerified(client)
         }
 
-        AfpStatus.entries.forEach { afpStatus ->
-            should("preserve AFP status $afpStatus when adding scheme details") {
+        listOf(false, null).forEach { afpInnvilget ->
+            should("include scheme details when afpInnvilget is $afpInnvilget") {
                 val result = AfpOffentligLivsvarigResult(
-                    afpInnvilget = afpStatus == AfpStatus.INNVILGET,
+                    afpInnvilget = afpInnvilget,
                     virkningFom = null,
                     maanedligBeloepListe = emptyList(),
-                    sistBenyttetGrunnbeloep = null,
-                    afpStatus = afpStatus
+                    sistBenyttetGrunnbeloep = null
                 )
                 val client = mockk<TjenestepensjonClient>().apply {
                     every { afpOffentligLivsvarigTpNummerListe(pid) } returns listOf("3020")
