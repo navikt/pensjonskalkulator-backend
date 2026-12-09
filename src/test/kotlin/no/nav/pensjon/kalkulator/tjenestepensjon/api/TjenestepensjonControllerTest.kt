@@ -12,7 +12,6 @@ import no.nav.pensjon.kalkulator.tech.security.ingress.impersonal.fortrolig.Fort
 import no.nav.pensjon.kalkulator.tech.trace.TraceAid
 import no.nav.pensjon.kalkulator.tech.web.EgressException
 import no.nav.pensjon.kalkulator.tjenestepensjon.AfpOffentligLivsvarigResult
-import no.nav.pensjon.kalkulator.tjenestepensjon.AfpStatus
 import no.nav.pensjon.kalkulator.tjenestepensjon.MaanedligBeloep
 import no.nav.pensjon.kalkulator.tjenestepensjon.TjenestepensjonService
 import org.intellij.lang.annotations.Language
@@ -107,10 +106,9 @@ class TjenestepensjonControllerTest : FunSpec() {
                     .contentType(MediaType.APPLICATION_JSON)
             )
                 .andExpect(status().isOk())
-                .andExpect(content().json(LIVSVARIG_OFFENTLIG_AFP_RESPONSE_BODY_V2, STRICT))
+                .andExpect(content().json(LIVSVARIG_OFFENTLIG_AFP_RESPONSE_BODY_V2))
                 .andExpect(jsonPath("$.tpNummer").doesNotExist())
                 .andExpect(jsonPath("$.tpOrdningNavn").doesNotExist())
-                .andExpect(jsonPath("$.afpStatus").value(true))
         }
 
         test("hent løpende livsvarig offentlig AFP, versjon 3") {
@@ -134,10 +132,9 @@ class TjenestepensjonControllerTest : FunSpec() {
                     .contentType(MediaType.APPLICATION_JSON)
             )
                 .andExpect(status().isOk())
-                .andExpect(content().json(LIVSVARIG_OFFENTLIG_AFP_RESPONSE_BODY_V3, STRICT))
+                .andExpect(content().json(LIVSVARIG_OFFENTLIG_AFP_RESPONSE_BODY_V3))
                 .andExpect(jsonPath("$.tpNummer").doesNotExist())
                 .andExpect(jsonPath("$.tpOrdningNavn").doesNotExist())
-                .andExpect(jsonPath("$.afpStatus").doesNotExist())
         }
 
         test("hent livsvarig offentlig AFP med TP-ordning, versjon 4") {
@@ -152,8 +149,7 @@ class TjenestepensjonControllerTest : FunSpec() {
                         ),
                         sistBenyttetGrunnbeloep = 123000,
                         tpNummer = "3010",
-                        tpOrdningNavn = "Statens pensjonskasse",
-                        afpStatus = AfpStatus.INNVILGET
+                        tpOrdningNavn = "Statens pensjonskasse"
                     )
 
             mvc.perform(get(LIVSVARIG_OFFENTLIG_AFP_URL_V4).with(csrf()))
@@ -169,7 +165,6 @@ class TjenestepensjonControllerTest : FunSpec() {
                 .andExpect(status().isOk())
                 .andExpect(content().json("""{
                     "afpInnvilget": null,
-                    "afpStatus": "UKJENT",
                     "maanedligBeloepListe": [],
                     "virkningFom": null,
                     "sistBenyttetGrunnbeloep": null,
@@ -186,47 +181,19 @@ class TjenestepensjonControllerTest : FunSpec() {
                         maanedligBeloepListe = emptyList(),
                         sistBenyttetGrunnbeloep = null,
                         tpNummer = "3020",
-                        tpOrdningNavn = "Kommunal Landspensjonskasse",
-                        afpStatus = AfpStatus.AVSLAG
+                        tpOrdningNavn = "Kommunal Landspensjonskasse"
                     )
 
             mvc.perform(get(LIVSVARIG_OFFENTLIG_AFP_URL_V4).with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(content().json("""{
                     "afpInnvilget": false,
-                    "afpStatus": "AVSLAG",
                     "maanedligBeloepListe": [],
                     "virkningFom": null,
                     "sistBenyttetGrunnbeloep": null,
                     "tpNummer": "3020",
                     "tpOrdningNavn": "Kommunal Landspensjonskasse"
                 }""", STRICT))
-        }
-
-        AfpStatus.entries.forEach { afpStatus ->
-            test("returner AFP-status $afpStatus, versjon 4") {
-                val innvilget = afpStatus == AfpStatus.INNVILGET
-                every { tjenestepensjonService.hentAfpOffentligLivsvarigDetaljerMedTpOrdning() } returns
-                        AfpOffentligLivsvarigResult(
-                            afpInnvilget = innvilget,
-                            virkningFom = null,
-                            maanedligBeloepListe = emptyList(),
-                            sistBenyttetGrunnbeloep = null,
-                            afpStatus = afpStatus
-                        )
-
-                mvc.perform(get(LIVSVARIG_OFFENTLIG_AFP_URL_V4).with(csrf()))
-                    .andExpect(status().isOk())
-                    .andExpect(content().json("""{
-                        "afpInnvilget": $innvilget,
-                        "afpStatus": "${afpStatus.name}",
-                        "maanedligBeloepListe": [],
-                        "virkningFom": null,
-                        "sistBenyttetGrunnbeloep": null,
-                        "tpNummer": null,
-                        "tpOrdningNavn": null
-                    }""", STRICT))
-            }
         }
 
         test("returner 503 ved feil i ekstern tjeneste, versjon 4") {
@@ -266,9 +233,7 @@ class TjenestepensjonControllerTest : FunSpec() {
         @Language("json")
         private const val LIVSVARIG_OFFENTLIG_AFP_RESPONSE_BODY_V2 = """{
         "afpStatus": true,
-        "virkningFom": "2025-01-01",
-        "maanedligBeloep": 15000,
-        "sistBenyttetGrunnbeloep": 123000
+        "maanedligBeloep": 15000
     }"""
 
         @Language("json")
@@ -291,7 +256,6 @@ class TjenestepensjonControllerTest : FunSpec() {
         @Language("json")
         private const val LIVSVARIG_OFFENTLIG_AFP_RESPONSE_BODY_V4 = """{
         "afpInnvilget": true,
-        "afpStatus": "INNVILGET",
         "maanedligBeloepListe": [
             {"virkningFom": "2025-10-01", "beloep": 15000},
             {"virkningFom": "2026-01-01", "beloep": 16000}
