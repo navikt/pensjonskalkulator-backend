@@ -36,9 +36,9 @@ object TpTjenestepensjonMapper {
         }
 
         return AfpOffentligLivsvarigResult(
-            afpInnvilget,
+            afpInnvilget = afpInnvilget,
             virkningFom = if (afpInnvilget) response.virkningsDato else null,
-            response.belopsListe.map { MaanedligBeloep(it.fomDato, it.belop) },
+            maanedligBeloepListe = response.belopsListe.map { MaanedligBeloep(it.fomDato, it.belop) },
             sistBenyttetGrunnbeloep = if (afpInnvilget) response.sistBenyttetG else null,
             afpStatus = when (response.statusAfp) {
                 TpAfpStatusType.INNVILGET -> AfpStatus.INNVILGET

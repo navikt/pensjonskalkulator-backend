@@ -132,7 +132,13 @@ class TjenestepensjonServiceTest : ShouldSpec({
 
             TjenestepensjonService(client, arrangePid(), mockk(relaxed = true))
                 .hentAfpOffentligLivsvarigDetaljerMedTpOrdning() shouldBe
-                    AfpOffentligLivsvarigResult(null, null, emptyList(), null, afpStatus = AfpStatus.UKJENT)
+                    AfpOffentligLivsvarigResult(
+                        afpInnvilget = null,
+                        virkningFom = null,
+                        maanedligBeloepListe = emptyList(),
+                        sistBenyttetGrunnbeloep = null,
+                        afpStatus = AfpStatus.UKJENT
+                    )
 
             verify(exactly = 1) { client.afpOffentligLivsvarigTpNummerListe(pid) }
             confirmVerified(client)
@@ -213,7 +219,12 @@ class TjenestepensjonServiceTest : ShouldSpec({
             val client = mockk<TjenestepensjonClient>().apply {
                 every { afpOffentligLivsvarigTpNummerListe(pid) } returns listOf("3010")
                 every { hentAfpOffentligLivsvarigDetaljer(pid, "3010", any()) } returns
-                        AfpOffentligLivsvarigResult(false, null, emptyList(), null)
+                        AfpOffentligLivsvarigResult(
+                            afpInnvilget = false,
+                            virkningFom = null,
+                            maanedligBeloepListe = emptyList(),
+                            sistBenyttetGrunnbeloep = null
+                        )
                 every { hentTpOrdningNavn("3010") } throws EgressException("Registry unavailable")
             }
 
