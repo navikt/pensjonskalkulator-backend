@@ -14,23 +14,23 @@ class SimuleringResultAdjusterTest : ShouldSpec({
         }
 
         should("videreføre første utbetaling til og med øvre alder") {
-            val pensjon = SimuleringV2AldersbestemtUtbetaling(62, 120000, 10000)
+            val pensjon = SimuleringV2AldersbestemtUtbetaling(62, 120000, 10000, SimuleringV2AfpBeloepKilde.NAV_ESTIMERT)
 
             SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(pensjon)) { 76 } shouldBe
                     (62..76).map { pensjon.copy(alderAar = it) }
         }
 
         should("beholde første utbetaling og videreføre andre utbetaling") {
-            val foerste = SimuleringV2AldersbestemtUtbetaling(62, 60000, 10000)
-            val andre = SimuleringV2AldersbestemtUtbetaling(63, 132000, 11000)
+            val foerste = SimuleringV2AldersbestemtUtbetaling(62, 60000, 10000, SimuleringV2AfpBeloepKilde.VEDTAK)
+            val andre = SimuleringV2AldersbestemtUtbetaling(63, 132000, 11000, SimuleringV2AfpBeloepKilde.TP_ORDNING)
 
             SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(foerste, andre)) { 75 } shouldBe
                     listOf(foerste) + (63..75).map { andre.copy(alderAar = it) }
         }
 
         should("fylle mellomliggende aldre med siste kjente utbetaling uavhengig av rekkefølge") {
-            val foerste = SimuleringV2AldersbestemtUtbetaling(62, 120000, 10000)
-            val andre = SimuleringV2AldersbestemtUtbetaling(65, 132000, 11000)
+            val foerste = SimuleringV2AldersbestemtUtbetaling(62, 120000, 10000, SimuleringV2AfpBeloepKilde.TP_ORDNING)
+            val andre = SimuleringV2AldersbestemtUtbetaling(65, 132000, 11000, SimuleringV2AfpBeloepKilde.NAV_ESTIMERT)
 
             SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(andre, foerste)) { 67 } shouldBe
                     (62..64).map { foerste.copy(alderAar = it) } +
@@ -38,7 +38,7 @@ class SimuleringResultAdjusterTest : ShouldSpec({
         }
 
         should("ikke returnere aldre over øvre alder") {
-            val pensjon = SimuleringV2AldersbestemtUtbetaling(75, 120000, 10000)
+            val pensjon = SimuleringV2AldersbestemtUtbetaling(75, 120000, 10000, SimuleringV2AfpBeloepKilde.VEDTAK)
 
             SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(pensjon)) { 75 } shouldBe listOf(pensjon)
             SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(pensjon)) { 74 } shouldBe emptyList()
@@ -46,7 +46,7 @@ class SimuleringResultAdjusterTest : ShouldSpec({
 
         should("hente øvre alder kun én gang når listen inneholder utbetalinger") {
             var antallKall = 0
-            val pensjon = SimuleringV2AldersbestemtUtbetaling(62, 120000, 10000)
+            val pensjon = SimuleringV2AldersbestemtUtbetaling(62, 120000, 10000, SimuleringV2AfpBeloepKilde.TP_ORDNING)
 
             SimuleringResultAdjuster.justerLivsvarigOffentligAfpListe(listOf(pensjon)) {
                 antallKall++

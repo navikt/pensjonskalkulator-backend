@@ -13,6 +13,7 @@ import no.nav.pensjon.kalkulator.simulering.SimuleringService
 import no.nav.pensjon.kalkulator.simulering.SimulertAfpOffentlig
 import no.nav.pensjon.kalkulator.simulering.Vilkaarsproeving
 import no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.result.SimuleringV2AldersbestemtUtbetaling
+import no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.result.SimuleringV2AfpBeloepKilde
 import no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.spec.SimuleringV2AlderSpec
 import no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.spec.SimuleringV2HeltUttakSpec
 import no.nav.pensjon.kalkulator.simulering.api.intern.v2.acl.spec.SimuleringV2SimuleringstypeSpec
@@ -58,7 +59,9 @@ class InternSimuleringControllerV2Test : ShouldSpec({
                 response.statusCode shouldBe HttpStatus.OK
                 response.body?.livsvarigOffentligAfpListe shouldBe (62..oevreAlder.aar).map { alder ->
                     val utbetaling = if (alder == 62) utbetalinger.first() else utbetalinger.last()
-                    SimuleringV2AldersbestemtUtbetaling(alder, utbetaling.beloep, utbetaling.maanedligBeloep)
+                    SimuleringV2AldersbestemtUtbetaling(
+                        alder, utbetaling.beloep, utbetaling.maanedligBeloep, SimuleringV2AfpBeloepKilde.NAV_ESTIMERT
+                    )
                 }
                 result.livsvarigOffentligAfpListe shouldBe utbetalinger
                 verify(exactly = 1) { personService.getPerson() }
