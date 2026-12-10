@@ -35,8 +35,8 @@ data class LagreAfpPrivatSimuleringDto(
 )
 
 data class LagreAfpOffentligLivsvarigSimuleringDto(
-    val vedGradertUttak: LagreLivsvarigOffentligAfpDto?,
-    @field:NotNull val vedHeltUttak: LagreLivsvarigOffentligAfpDto,
+    @field:NotNull val beloep: LagreLivsvarigOffentligAfpDto,
+    val beskrivelse: String? = null,
 )
 
 data class LagreLivsvarigOffentligAfpDto(
