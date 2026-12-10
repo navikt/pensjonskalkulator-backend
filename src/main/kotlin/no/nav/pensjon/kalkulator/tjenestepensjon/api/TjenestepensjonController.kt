@@ -106,9 +106,9 @@ class TjenestepensjonController(
 
     @GetMapping("v4/tpo-livsvarig-offentlig-afp")
     @Operation(
-        summary = "Hent løpende livsvarig offentlig AFP",
-        description = "Henter detaljer om løpende livsvarig AFP i offentlig sektor" +
-                " med tjenestepensjonsordning navn og nummer"
+        summary = "Hent status og detaljer for livsvarig offentlig AFP",
+        description = "Henter AFP-status og detaljer om livsvarig AFP i offentlig sektor" +
+                " med navn og nummer på tjenestepensjonsordningen"
     )
     fun hentLivsvarigOffentligAfpDetaljerV4(): LivsvarigOffentligAfpResultV4 {
         val versjon = "V4"
