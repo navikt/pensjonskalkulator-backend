@@ -73,7 +73,12 @@ object PersonligSimuleringResultMapper {
         SimulertAfpOffentlig(
             alder = dto.alderAar,
             beloep = dto.beloep,
-            maanedligBeloep = dto.maanedligBeloep
+            maanedligBeloep = dto.maanedligBeloep,
+            kilde = when (dto.kilde) {
+                AfpBeloepKildeDto.VEDTAK -> AfpBeloepKilde.VEDTAK
+                AfpBeloepKildeDto.TP_ORDNING -> AfpBeloepKilde.TP_ORDNING
+                AfpBeloepKildeDto.PENSJONSSIMULATOR, null -> AfpBeloepKilde.PENSJONSSIMULATOR
+            }
         )
 
     private fun privatAfp(dto: PrivatAfpDto) =
