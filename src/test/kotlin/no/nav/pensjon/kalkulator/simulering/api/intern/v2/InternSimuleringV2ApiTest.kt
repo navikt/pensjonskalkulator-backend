@@ -101,6 +101,7 @@ class InternSimuleringV2ApiTest : ShouldSpec({
 
     should("return the V2 error contract on unexpected errors") {
         every { service.simulerPensjon(any()) } throws IllegalStateException("simulering feilet")
+        val expectedTraceId = TraceAid.traceId()
 
         mvc.perform(
             post("/api/intern/v2/pensjon/simulering")
@@ -112,7 +113,11 @@ class InternSimuleringV2ApiTest : ShouldSpec({
                 "alderspensjonListe": [],
                 "vilkaarsproevingsresultat": {"erInnvilget": false},
                 "opptjeningListe": [],
-                "problem": {"kode": "SERVERFEIL", "beskrivelse": "simulering feilet"}
+                "problem": {
+                    "kode": "SERVERFEIL",
+                    "beskrivelse": "simulering feilet",
+                    "traceId": "$expectedTraceId"
+                }
             }""", STRICT))
     }
 
