@@ -20,6 +20,7 @@ data class LagreSimuleringSpecDtoV1(
     val maanedligAlderspensjonForKnekkpunkter: LagreMaanedligAlderspensjonForKnekkpunkterDto?,
     val navEnhetId: String?,
     val serviceberegning: LagreServiceberegningDto? = null,
+    val visAfpIAarsoversikt: Boolean? = null,
 )
 
 data class LagreAlderspensjonDto(
