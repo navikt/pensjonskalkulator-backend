@@ -76,8 +76,15 @@ data class UttaksbeloepDto(
 data class AldersbestemtUtbetalingDto(
     @field:NotNull val alderAar: Int,
     @field:NotNull val beloep: Int,
-    @field:NotNull val maanedligBeloep: Int
+    @field:NotNull val maanedligBeloep: Int,
+    val kilde: AfpBeloepKildeDto? = null
 )
+
+enum class AfpBeloepKildeDto {
+    VEDTAK,
+    TP_ORDNING,
+    PENSJONSSIMULATOR
+}
 
 data class PrivatAfpDto(
     @field:NotNull val alderAar: Int,

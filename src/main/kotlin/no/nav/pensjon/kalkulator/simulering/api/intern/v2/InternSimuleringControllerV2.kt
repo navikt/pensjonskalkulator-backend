@@ -33,7 +33,7 @@ class InternSimuleringControllerV2(
     @PostMapping("v2/pensjon/simulering")
     @Operation(
         summary = "Simuler pensjon (versjon 2)",
-        description = "Lager en prognose for framtidig alderspensjon med støtte for AFP."
+        description = "Lager en prognose for framtidig alderspensjon med støtte for AFP og kilde til AFP-beløpet."
     )
     @ApiResponses(
         value = [
