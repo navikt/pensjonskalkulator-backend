@@ -31,7 +31,7 @@ object TjenestepensjonSimuleringFoer1963ResultMapperV2 {
                     else -> SimuleringsresultatStatusV2.OK
                 }
             } ?: SimuleringsresultatStatusV2.OK,
-            muligeTpLeverandoerListe = resultat.relevantTpOrdningListe ?: listOfNotNull(resultat.ordningNavn),
+            muligeTpLeverandoerListe = resultat.relevantTpOrdningListe?.takeIf { it.isNotEmpty() } ?: listOfNotNull(resultat.ordningNavn),
             simulertTjenestepensjon = tjenestepensjon,
             serviceData = null,
             feilkode = resultat.feilkode?.let(Feilkode::externalValue)
