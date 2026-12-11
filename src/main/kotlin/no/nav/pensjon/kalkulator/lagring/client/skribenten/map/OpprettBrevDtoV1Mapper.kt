@@ -42,6 +42,7 @@ object OpprettBrevDtoV1Mapper {
                 pensjonsopptjeningListe = source.pensjonsopptjeningListe?.map(::mapToPensjonsopptjeningDto),
                 forbehold = forbehold?.let(::mapToForbeholdDto),
                 kortforbehold = kortforbehold?.let(::mapToKortforbeholdDto),
+                visAfpIAarsoversikt = source.visAfpIAarsoversikt,
             ),
         )
     }

@@ -16,6 +16,7 @@ data class LagreSimulering(
     val maanedligAlderspensjonForKnekkpunkter: LagreMaanedligAlderspensjonForKnekkpunkter?,
     val enhetsId: String,
     val serviceberegning: LagreServiceberegning?,
+    val visAfpIAarsoversikt: Boolean? = null,
 )
 
 data class LagreAlderspensjon(

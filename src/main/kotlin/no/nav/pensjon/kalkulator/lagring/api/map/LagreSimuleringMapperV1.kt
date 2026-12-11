@@ -28,6 +28,7 @@ object LagreSimuleringMapperV1 {
             maanedligAlderspensjonForKnekkpunkter = source.maanedligAlderspensjonForKnekkpunkter?.let(::maanedligAlderspensjonForKnekkpunkter),
             enhetsId = source.navEnhetId ?: "4817",
             serviceberegning = source.serviceberegning?.let(::serviceberegning),
+            visAfpIAarsoversikt = source.visAfpIAarsoversikt,
         )
 
     private fun alderspensjon(source: LagreAlderspensjonDto) =
