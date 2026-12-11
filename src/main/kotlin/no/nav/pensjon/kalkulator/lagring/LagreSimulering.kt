@@ -31,8 +31,8 @@ data class LagreAfpPrivatSimulering(
 )
 
 data class LagreAfpOffentligLivsvarigSimulering(
-    val vedGradertUttak: LagreLivsvarigOffentligAfp?,
-    val vedHeltUttak: LagreLivsvarigOffentligAfp,
+    val beloep: LagreLivsvarigOffentligAfp,
+    val beskrivelse: String? = null,
 )
 
 data class LagreLivsvarigOffentligAfp(
@@ -55,7 +55,8 @@ data class LagreTidsbegrensetOffentligAfp(
     val afpTillegg: Int,
     val saertillegg: Int,
     val afpGrad: Int,
-    val erAvkortet: Boolean
+    val erAvkortet: Boolean,
+    val fremtidigePensjonspoeng: Double
 )
 
 data class LagreServiceberegning(

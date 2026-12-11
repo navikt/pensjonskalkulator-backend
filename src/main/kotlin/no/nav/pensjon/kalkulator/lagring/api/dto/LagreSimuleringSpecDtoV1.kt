@@ -35,8 +35,8 @@ data class LagreAfpPrivatSimuleringDto(
 )
 
 data class LagreAfpOffentligLivsvarigSimuleringDto(
-    val vedGradertUttak: LagreLivsvarigOffentligAfpDto?,
-    @field:NotNull val vedHeltUttak: LagreLivsvarigOffentligAfpDto,
+    @field:NotNull val beloep: LagreLivsvarigOffentligAfpDto,
+    val beskrivelse: String? = null,
 )
 
 data class LagreLivsvarigOffentligAfpDto(
@@ -59,7 +59,8 @@ data class LagreTidsbegrensetOffentligAfpDto(
     val afpTillegg: Int?,
     val saertillegg: Int?,
     val afpGrad: Int?,
-    val erAvkortet: Boolean?
+    val erAvkortet: Boolean?,
+    val fremtidigePensjonspoeng: Double? = null
 )
 
 data class LagreServiceberegningDto(
@@ -186,5 +187,7 @@ enum class ForbeholdVisningsvilkaar(val internalValue: SanityVisningsvilkaar) {
     BEREGNER_AFP_PRIVAT(SanityVisningsvilkaar.BEREGNER_AFP_PRIVAT),
     BEREGNER_MED_GJENLEVENDERETT(SanityVisningsvilkaar.BEREGNER_MED_GJENLEVENDERETT),
     HAR_UFOERETRYGD(SanityVisningsvilkaar.HAR_UFOERETRYGD),
+    HAR_UTENLANDSOPPHOLD(SanityVisningsvilkaar.HAR_UTENLANDSOPPHOLD),
+    HAR_VEDTAK_UTENLANDSOPPHOLD(SanityVisningsvilkaar.HAR_VEDTAK_UTENLANDSOPPHOLD),
     HAR_GJENLEVENDE_ELLER_OMSTILLINGSSTOENAD(SanityVisningsvilkaar.HAR_GJENLEVENDE_ELLER_OMSTILLINGSSTOENAD);
 }

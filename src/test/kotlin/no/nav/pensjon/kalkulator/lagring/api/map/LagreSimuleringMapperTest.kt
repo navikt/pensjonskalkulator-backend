@@ -40,8 +40,8 @@ class LagreSimuleringMapperTest : ShouldSpec({
                     vedNormertPensjonsalder = null
                 ),
                 afpOffentligLivsvarig = LagreAfpOffentligLivsvarigSimuleringDto(
-                    vedGradertUttak = null,
-                    vedHeltUttak = LagreLivsvarigOffentligAfpDto(alderAar = 65, aarligBeloep = 50000, maanedligBeloep = 4167)
+                    beloep = LagreLivsvarigOffentligAfpDto(alderAar = 65, aarligBeloep = 50000, maanedligBeloep = 4167),
+                    beskrivelse = "Beløpet er hentet fra tjenestepensjonsordningen."
                 ),
                 afpOffentligTidsbegrenset = null,
                 vilkaarsproevingsresultat = LagreVilkaarsproevingsresultatDto(
@@ -101,8 +101,8 @@ class LagreSimuleringMapperTest : ShouldSpec({
                 vedNormertPensjonsalder = null
             ),
             afpOffentligLivsvarig = LagreAfpOffentligLivsvarigSimulering(
-                vedGradertUttak = null,
-                vedHeltUttak = LagreLivsvarigOffentligAfp(alderAar = 65, aarligBeloep = 50000, maanedligBeloep = 4167)
+                beloep = LagreLivsvarigOffentligAfp(alderAar = 65, aarligBeloep = 50000, maanedligBeloep = 4167),
+                beskrivelse = "Beløpet er hentet fra tjenestepensjonsordningen."
             ),
             afpOffentligTidsbegrenset = null,
             vilkaarsproevingsresultat = LagreVilkaarsproevingsresultat(
@@ -182,6 +182,7 @@ class LagreSimuleringMapperTest : ShouldSpec({
                         saertillegg = 0,
                         afpGrad = 100,
                         erAvkortet = false,
+                        fremtidigePensjonspoeng = 1.5,
                     ),
                 ),
             )
@@ -206,6 +207,7 @@ class LagreSimuleringMapperTest : ShouldSpec({
                 saertillegg = 0,
                 afpGrad = 100,
                 erAvkortet = false,
+                fremtidigePensjonspoeng = 1.5,
             ),
         )
     }

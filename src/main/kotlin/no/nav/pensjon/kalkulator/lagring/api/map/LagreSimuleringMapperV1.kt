@@ -46,8 +46,8 @@ object LagreSimuleringMapperV1 {
 
     private fun afpOffentligLivsvarigSimulering(source: LagreAfpOffentligLivsvarigSimuleringDto) =
         LagreAfpOffentligLivsvarigSimulering(
-            vedGradertUttak = source.vedGradertUttak?.let(::livsvarigOffentligAfp),
-            vedHeltUttak = livsvarigOffentligAfp(source.vedHeltUttak),
+            beloep = livsvarigOffentligAfp(source.beloep),
+            beskrivelse = source.beskrivelse,
         )
 
     private fun livsvarigOffentligAfp(source: LagreLivsvarigOffentligAfpDto) =
@@ -72,7 +72,8 @@ object LagreSimuleringMapperV1 {
             afpTillegg = source.afpTillegg ?: 0,
             saertillegg = source.saertillegg ?: 0,
             afpGrad = source.afpGrad ?: 0,
-            erAvkortet = source.erAvkortet ?: false
+            erAvkortet = source.erAvkortet ?: false,
+            fremtidigePensjonspoeng = source.fremtidigePensjonspoeng ?: 0.0
         )
 
     private fun serviceberegning(source: LagreServiceberegningDto) =
