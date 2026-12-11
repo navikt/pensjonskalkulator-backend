@@ -1,4 +1,4 @@
-package no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.client.tpsimulering.map
+package no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.client.simulator.map
 
 import no.nav.pensjon.kalkulator.general.Alder
 import no.nav.pensjon.kalkulator.general.Uttaksgrad
@@ -9,46 +9,11 @@ import no.nav.pensjon.kalkulator.simulering.client.simulator.map.SimulatorAfpOrd
 import no.nav.pensjon.kalkulator.simulering.client.simulator.map.SimulatorAnonymAlderDato
 import no.nav.pensjon.kalkulator.simulering.client.simulator.map.SimulatorSimuleringType
 import no.nav.pensjon.kalkulator.simulering.client.simulator.map.SimulatorSivilstatus
-import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.*
-import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.client.tpsimulering.dto.*
-import java.time.Instant
+import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.SimuleringOffentligTjenestepensjonFoer1963Spec
+import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.client.simulator.acl.*
 import java.time.LocalDate
-import java.time.Period
-import java.time.ZoneId
 
 object TpSimuleringFoer1963ClientMapper {
-
-    fun fromDto(dto: SimulerTjenestepensjonFoer1963ResponseDto, foedselsdato: LocalDate) =
-        dto.simulertPensjonListe?.firstOrNull()?.let { sim ->
-            OffentligTjenestepensjonSimuleringFoer1963Resultat(
-                tpnr = sim.tpnr,
-                navnOrdning = sim.navnOrdning,
-                utbetalingsperioder = sim.utbetalingsperioder.map { periode ->
-                    val datoFom = periode.datoFom.let(::epochMillisToLocalDate)
-                    val alderFom = Alder.from(foedselsdato, datoFom)
-                    UtbetalingsperiodeResultat(
-                        alderFom = alderFom,
-                        alderTom = periode.datoTom?.let(::epochMillisToLocalDate)?.let {
-                            alderFom.plussMaaneder(Period.between(datoFom, it).toTotalMonths().toInt())
-                        },
-                        grad = periode.grad,
-                        arligUtbetaling = periode.arligUtbetaling,
-                        ytelsekode = YtelseskodeFoer1963.fromExternalValue(periode.ytelsekode!!),
-                        mangelfullSimuleringkode = periode.mangelfullSimuleringkode
-                    )
-                },
-                feilkode = dto.feilkode?.let { Feilkode.fromExternalValue(it) },
-                relevanteTpOrdninger = dto.relevanteTpOrdninger
-            )
-        } ?: OffentligTjenestepensjonSimuleringFoer1963Resultat(feilkode = dto.feilkode?.let {
-            Feilkode.fromExternalValue(
-                dto.feilkode
-            )
-        }, relevanteTpOrdninger = dto.relevanteTpOrdninger)
-
-    private fun epochMillisToLocalDate(millis: Long): LocalDate =
-        Instant.ofEpochMilli(millis).atZone(ZoneId.of("Europe/Oslo")).toLocalDate()
-
 
     fun toDto(
         spec: SimuleringOffentligTjenestepensjonFoer1963Spec,
@@ -66,7 +31,6 @@ object TpSimuleringFoer1963ClientMapper {
             spec.heltUttak.inntekt?.tomAlder
                 ?.let { SimulatorAnonymAlderDato(alder = alder(it), spec.foedselsdato).dato }
                 ?: heltUttakFom
-
 
         return SimulerOffentligTjenestepensjonFoer1963Dto(
             SimuleringEtter2011Dto(
