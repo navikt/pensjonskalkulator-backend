@@ -65,4 +65,38 @@ class LivsvarigOffentligAfpBrevTest : ShouldSpec({
             videresendt.get("beskrivelse") shouldBe (forventet.get("beskrivelse") ?: mapper.nullNode())
         }
     }
+
+    listOf(true, false, null).forEach { visAfp ->
+        should("videresende kolonnevalg $visAfp fra simuleringsinformasjon til Skribenten") {
+            val kolonnevalg = visAfp?.let { ""","visAfpIAarsoversikt":$it""" }.orEmpty()
+            val spec = mapper.readValue(
+                """
+                {
+                    "alderspensjonListe": [],
+                    "vilkaarsproevingsresultat": {"erInnvilget": true},
+                    "simuleringsinformasjon": {
+                        "heltUttakInformasjon": {
+                            "alder": {"aar":67,"maaneder":0},
+                            "uttaksdato": "2026-01-01",
+                            "grad": 100
+                        },
+                        "kull": "KAP20",
+                        "forbeholdVisningsvilkaar": [],
+                        "simulererEndringMedAfpPrivat": false
+                        $kolonnevalg
+                    }
+                }
+                """.trimIndent(),
+                LagreSimuleringSpecDtoV1::class.java,
+            )
+            val request = OpprettBrevDtoV1Mapper.toDto(
+                source = LagreSimuleringMapperV1.fromDto(spec),
+                saksId = 42L,
+                forbehold = null,
+                kortforbehold = null,
+            )
+            val json = mapper.readTree(mapper.writeValueAsString(request.statiskFagsystemBrevdata))
+            json.get("visAfpIAarsoversikt") shouldBe mapper.readTree(visAfp.toString())
+        }
+    }
 })

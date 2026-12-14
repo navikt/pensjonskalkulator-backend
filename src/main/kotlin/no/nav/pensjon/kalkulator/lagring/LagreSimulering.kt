@@ -16,7 +16,6 @@ data class LagreSimulering(
     val maanedligAlderspensjonForKnekkpunkter: LagreMaanedligAlderspensjonForKnekkpunkter?,
     val enhetsId: String,
     val serviceberegning: LagreServiceberegning?,
-    val visAfpIAarsoversikt: Boolean? = null,
 )
 
 data class LagreAlderspensjon(
@@ -120,6 +119,7 @@ data class LagreSimuleringsinformasjon(
     val normertPensjonsalderPlassering: NormertPensjonsalderPlassering?,
     val sanityVisningsvilkaar: List<SanityVisningsvilkaar>,
     val simulererEndringMedAfpPrivat: Boolean,
+    val visAfpIAarsoversikt: Boolean?,
 )
 
 data class LagreUttaksinformasjon(

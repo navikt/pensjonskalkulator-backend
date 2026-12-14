@@ -20,7 +20,6 @@ data class LagreSimuleringSpecDtoV1(
     val maanedligAlderspensjonForKnekkpunkter: LagreMaanedligAlderspensjonForKnekkpunkterDto?,
     val navEnhetId: String?,
     val serviceberegning: LagreServiceberegningDto? = null,
-    val visAfpIAarsoversikt: Boolean? = null,
 )
 
 data class LagreAlderspensjonDto(
@@ -36,7 +35,7 @@ data class LagreAfpPrivatSimuleringDto(
 )
 
 data class LagreAfpOffentligLivsvarigSimuleringDto(
-    val beloep: LagreLivsvarigOffentligAfpDto? = null,
+    val beloep: LagreLivsvarigOffentligAfpDto?,
     val beskrivelse: String? = null,
 )
 
@@ -124,6 +123,7 @@ data class LagreSimuleringsinformasjonDto(
     val normertPensjonsalderPlassering: NormertPensjonsalderPlassering?,
     val forbeholdVisningsvilkaar: List<ForbeholdVisningsvilkaar>,
     @field:NotNull val simulererEndringMedAfpPrivat: Boolean,
+    val visAfpIAarsoversikt: Boolean?,
 )
 
 data class LagreUttaksinformasjonDto(
