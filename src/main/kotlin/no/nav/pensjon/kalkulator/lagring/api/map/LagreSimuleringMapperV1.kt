@@ -46,7 +46,7 @@ object LagreSimuleringMapperV1 {
 
     private fun afpOffentligLivsvarigSimulering(source: LagreAfpOffentligLivsvarigSimuleringDto) =
         LagreAfpOffentligLivsvarigSimulering(
-            beloep = livsvarigOffentligAfp(source.beloep),
+            beloep = source.beloep?.let(::livsvarigOffentligAfp),
             beskrivelse = source.beskrivelse,
         )
 
@@ -152,7 +152,8 @@ object LagreSimuleringMapperV1 {
             kull = source.kull,
             normertPensjonsalderPlassering = source.normertPensjonsalderPlassering,
             sanityVisningsvilkaar = source.forbeholdVisningsvilkaar.map { it.internalValue },
-            simulererEndringMedAfpPrivat = source.simulererEndringMedAfpPrivat
+            simulererEndringMedAfpPrivat = source.simulererEndringMedAfpPrivat,
+            visAfpIAarsoversikt = source.visAfpIAarsoversikt,
         )
 
     private fun uttaksinformasjon(source: LagreUttaksinformasjonDto) =

@@ -12,6 +12,7 @@ data class SimuleringBrevDtoV1(
     val pensjonsopptjeningListe: List<PensjonsopptjeningBrevDtoV1>?,
     val forbehold: ForbeholdBrevDtoV1?,
     val kortforbehold: KortforbeholdBrevDtoV1?,
+    val visAfpIAarsoversikt: Boolean?,
 ) : StatiskFagsystemBrevdata
 
 data class ServiceberegningBrevDtoV1(
@@ -36,7 +37,7 @@ data class AfpPrivatSimuleringBrevDtoV1(
 )
 
 data class AfpOffentligLivsvarigSimuleringBrevDtoV1(
-    val beloep: LivsvarigOffentligAfpBrevDtoV1,
+    val beloep: LivsvarigOffentligAfpBrevDtoV1?,
     val beskrivelse: String?,
 )
 

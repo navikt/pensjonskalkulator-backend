@@ -42,6 +42,7 @@ object OpprettBrevDtoV1Mapper {
                 pensjonsopptjeningListe = source.pensjonsopptjeningListe?.map(::mapToPensjonsopptjeningDto),
                 forbehold = forbehold?.let(::mapToForbeholdDto),
                 kortforbehold = kortforbehold?.let(::mapToKortforbeholdDto),
+                visAfpIAarsoversikt = source.simuleringsinformasjon?.visAfpIAarsoversikt,
             ),
         )
     }
@@ -76,7 +77,7 @@ object OpprettBrevDtoV1Mapper {
 
     private fun mapToAfpOffentligLivsvarigSimuleringDto(source: LagreAfpOffentligLivsvarigSimulering) =
         AfpOffentligLivsvarigSimuleringBrevDtoV1(
-            beloep = mapToLivsvarigOffentligAfpDto(source.beloep),
+            beloep = source.beloep?.let(::mapToLivsvarigOffentligAfpDto),
             beskrivelse = source.beskrivelse,
         )
 

@@ -31,7 +31,7 @@ data class LagreAfpPrivatSimulering(
 )
 
 data class LagreAfpOffentligLivsvarigSimulering(
-    val beloep: LagreLivsvarigOffentligAfp,
+    val beloep: LagreLivsvarigOffentligAfp?,
     val beskrivelse: String? = null,
 )
 
@@ -119,6 +119,7 @@ data class LagreSimuleringsinformasjon(
     val normertPensjonsalderPlassering: NormertPensjonsalderPlassering?,
     val sanityVisningsvilkaar: List<SanityVisningsvilkaar>,
     val simulererEndringMedAfpPrivat: Boolean,
+    val visAfpIAarsoversikt: Boolean?,
 )
 
 data class LagreUttaksinformasjon(

@@ -35,7 +35,7 @@ data class LagreAfpPrivatSimuleringDto(
 )
 
 data class LagreAfpOffentligLivsvarigSimuleringDto(
-    @field:NotNull val beloep: LagreLivsvarigOffentligAfpDto,
+    val beloep: LagreLivsvarigOffentligAfpDto?,
     val beskrivelse: String? = null,
 )
 
@@ -123,6 +123,7 @@ data class LagreSimuleringsinformasjonDto(
     val normertPensjonsalderPlassering: NormertPensjonsalderPlassering?,
     val forbeholdVisningsvilkaar: List<ForbeholdVisningsvilkaar>,
     @field:NotNull val simulererEndringMedAfpPrivat: Boolean,
+    val visAfpIAarsoversikt: Boolean?,
 )
 
 data class LagreUttaksinformasjonDto(
