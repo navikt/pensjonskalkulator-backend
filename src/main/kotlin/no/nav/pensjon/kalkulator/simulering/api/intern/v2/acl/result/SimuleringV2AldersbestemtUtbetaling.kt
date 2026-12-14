@@ -13,14 +13,19 @@ data class SimuleringV2AldersbestemtUtbetaling(
 
     @field:Schema(description = "Årlig beløp")
     @field:NotNull val aarligBeloep: Int,
-    val maanedligBeloep: Int?
+    val maanedligBeloep: Int?,
+
+    @field:Schema(description = "Kilden til AFP-beløpet. NAV_ESTIMERT når simulatoren ikke oppgir kilde.")
+    @field:NotNull
+    val afpBeloepKilde: SimuleringV2AfpBeloepKilde
 ) {
     companion object {
         fun transferable(source: SimulertAfpOffentlig) =
             SimuleringV2AldersbestemtUtbetaling(
                 alderAar = source.alder,
                 aarligBeloep = source.beloep,
-                maanedligBeloep = source.maanedligBeloep
+                maanedligBeloep = source.maanedligBeloep,
+                afpBeloepKilde = SimuleringV2AfpBeloepKilde.transferable(source.kilde)
             )
     }
 }
