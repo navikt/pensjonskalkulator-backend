@@ -36,7 +36,7 @@ data class AfpPrivatSimuleringBrevDtoV1(
 )
 
 data class AfpOffentligLivsvarigSimuleringBrevDtoV1(
-    val beloep: LivsvarigOffentligAfpBrevDtoV1,
+    val beloep: LivsvarigOffentligAfpBrevDtoV1?,
     val beskrivelse: String?,
 )
 
