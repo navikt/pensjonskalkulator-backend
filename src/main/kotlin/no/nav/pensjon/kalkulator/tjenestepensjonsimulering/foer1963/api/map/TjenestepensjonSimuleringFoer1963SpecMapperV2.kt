@@ -10,7 +10,7 @@ import no.nav.pensjon.kalkulator.simulering.api.dto.*
 import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.SimuleringOffentligTjenestepensjonFoer1963Spec
 import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.foer1963.api.dto.SimuleringOffentligTjenestepensjonFoer1963SpecV1
 
-object TjenestepensjonSimuleringFoer1963SpecMapperV1 {
+object TjenestepensjonSimuleringFoer1963SpecMapperV2 {
 
     fun fromDtoV2(source: SimuleringOffentligTjenestepensjonFoer1963SpecV1): SimuleringOffentligTjenestepensjonFoer1963Spec {
         return SimuleringOffentligTjenestepensjonFoer1963Spec(
@@ -26,9 +26,8 @@ object TjenestepensjonSimuleringFoer1963SpecMapperV1 {
             afpOrdning = source.afpOrdning,
             afpInntektMndForUttak = source.afpInntektMaanedFoerUttak,
             stillingsprosentOffHeltUttak = source.stillingsprosentOffHeltUttak,
-            stillingsprosentOffGradertUttak = source.stillingsprosentOffGradertUttak,
+            stillingsprosentOffGradertUttak = source.stillingsprosentOffGradertUttak
         )
-
     }
 
     private fun eps(source: SimuleringOffentligTjenestepensjonFoer1963SpecV1) =
