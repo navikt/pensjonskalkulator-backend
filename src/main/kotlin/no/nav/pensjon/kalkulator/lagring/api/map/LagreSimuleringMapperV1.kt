@@ -47,7 +47,7 @@ object LagreSimuleringMapperV1 {
 
     private fun afpOffentligLivsvarigSimulering(source: LagreAfpOffentligLivsvarigSimuleringDto) =
         LagreAfpOffentligLivsvarigSimulering(
-            beloep = livsvarigOffentligAfp(source.beloep),
+            beloep = source.beloep?.let(::livsvarigOffentligAfp),
             beskrivelse = source.beskrivelse,
         )
 

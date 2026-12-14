@@ -32,7 +32,7 @@ data class LagreAfpPrivatSimulering(
 )
 
 data class LagreAfpOffentligLivsvarigSimulering(
-    val beloep: LagreLivsvarigOffentligAfp,
+    val beloep: LagreLivsvarigOffentligAfp?,
     val beskrivelse: String? = null,
 )
 
