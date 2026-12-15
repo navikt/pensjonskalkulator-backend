@@ -32,6 +32,7 @@ enum class SanityVisningsvilkaar(val externalValue: String) {
     BEREGNER_GAMMEL_AFP("beregnerGammelAfp"),
     BEREGNER_AFP_GENERELT("beregnerAfpUavhengigAvAarskull"),
     BEREGNER_AFP_PRIVAT("beregnerAfpPrivat"),
+    BEREGNER_AFP_OFFENTLIG("beregnerAfpOffentlig"),
     BEREGNER_MED_GJENLEVENDERETT("beregnerMedGjenlevenderett"),
     HAR_UFOERETRYGD("harUfoeretrygd"),
     HAR_UTENLANDSOPPHOLD("harUtenlandsopphold"),
