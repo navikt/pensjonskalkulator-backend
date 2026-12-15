@@ -1,6 +1,5 @@
 package no.nav.pensjon.kalkulator.lagring.api.map
 
-import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.ShouldSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -9,20 +8,15 @@ import no.nav.pensjon.kalkulator.lagring.api.dto.LagreSimuleringSpecDtoV1
 import no.nav.pensjon.kalkulator.lagring.api.dto.LagreVilkaarsproevingsresultatDto
 import no.nav.pensjon.kalkulator.lagring.client.skribenten.dto.SimuleringBrevDtoV1
 import no.nav.pensjon.kalkulator.lagring.client.skribenten.map.OpprettBrevDtoV1Mapper
-import tools.jackson.databind.DatabindException
 import tools.jackson.databind.json.JsonMapper
 
 class LivsvarigOffentligAfpBrevTest : ShouldSpec({
     val mapper = JsonMapper.builder().findAndAddModules().build()
     val beskrivelse = "AFP-beløpet er hentet fra <Statens pensjonskasse>."
 
-    should("avvise livsvarig AFP uten beloep") {
-        shouldThrow<DatabindException> {
-            mapper.readValue("""{"beskrivelse":"$beskrivelse"}""", LagreAfpOffentligLivsvarigSimuleringDto::class.java)
-        }
-    }
-
     listOf(
+        "utelatt beloep" to """{"beskrivelse":"$beskrivelse"}""",
+        "beloep satt til null" to """{"beloep":null,"beskrivelse":"$beskrivelse"}""",
         "beloep og beskrivelse" to """
             {
                 "beloep":{"alderAar":65,"aarligBeloep":100164,"maanedligBeloep":8347},
@@ -65,9 +59,44 @@ class LivsvarigOffentligAfpBrevTest : ShouldSpec({
                 kortforbehold = null,
             )
             val brevdata = request.statiskFagsystemBrevdata.shouldBeInstanceOf<SimuleringBrevDtoV1>()
-            val videresendt = brevdata.simulering.afpOffentligLivsvarig
-            mapper.readTree(mapper.writeValueAsString(videresendt)) shouldBe
-                    mapper.readTree(mapper.writeValueAsString(afp))
+            val videresendt = mapper.readTree(mapper.writeValueAsString(brevdata.simulering.afpOffentligLivsvarig))
+            val forventet = mapper.readTree(json)
+            videresendt.get("beloep") shouldBe (forventet.get("beloep") ?: mapper.nullNode())
+            videresendt.get("beskrivelse") shouldBe (forventet.get("beskrivelse") ?: mapper.nullNode())
+        }
+    }
+
+    listOf(true, false, null).forEach { visAfp ->
+        should("videresende kolonnevalg $visAfp fra simuleringsinformasjon til Skribenten") {
+            val kolonnevalg = visAfp?.let { ""","visAfpIAarsoversikt":$it""" }.orEmpty()
+            val spec = mapper.readValue(
+                """
+                {
+                    "alderspensjonListe": [],
+                    "vilkaarsproevingsresultat": {"erInnvilget": true},
+                    "simuleringsinformasjon": {
+                        "heltUttakInformasjon": {
+                            "alder": {"aar":67,"maaneder":0},
+                            "uttaksdato": "2026-01-01",
+                            "grad": 100
+                        },
+                        "kull": "KAP20",
+                        "forbeholdVisningsvilkaar": [],
+                        "simulererEndringMedAfpPrivat": false
+                        $kolonnevalg
+                    }
+                }
+                """.trimIndent(),
+                LagreSimuleringSpecDtoV1::class.java,
+            )
+            val request = OpprettBrevDtoV1Mapper.toDto(
+                source = LagreSimuleringMapperV1.fromDto(spec),
+                saksId = 42L,
+                forbehold = null,
+                kortforbehold = null,
+            )
+            val json = mapper.readTree(mapper.writeValueAsString(request.statiskFagsystemBrevdata))
+            json.get("visAfpIAarsoversikt") shouldBe mapper.readTree(visAfp.toString())
         }
     }
 })

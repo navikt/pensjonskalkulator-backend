@@ -79,7 +79,8 @@ class LagreSimuleringMapperTest : ShouldSpec({
                     kull = Kull.KAP20,
                     normertPensjonsalderPlassering = NormertPensjonsalderPlassering.ETTER_HELT,
                     forbeholdVisningsvilkaar = emptyList(),
-                    simulererEndringMedAfpPrivat = false
+                    simulererEndringMedAfpPrivat = false,
+                    visAfpIAarsoversikt = true,
                 ),
                 maanedligAlderspensjonForKnekkpunkter = null,
                 navEnhetId = null
@@ -140,7 +141,8 @@ class LagreSimuleringMapperTest : ShouldSpec({
                 kull = Kull.KAP20,
                 normertPensjonsalderPlassering = NormertPensjonsalderPlassering.ETTER_HELT,
                 emptyList(),
-                simulererEndringMedAfpPrivat = false
+                simulererEndringMedAfpPrivat = false,
+                visAfpIAarsoversikt = true,
             ),
             maanedligAlderspensjonForKnekkpunkter = null,
             enhetsId = "4817",
