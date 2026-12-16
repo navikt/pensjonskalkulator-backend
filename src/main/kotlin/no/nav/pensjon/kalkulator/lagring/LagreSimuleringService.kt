@@ -13,15 +13,19 @@ class LagreSimuleringService(
     private val forbeholdClient: ForbeholdClient
 ) {
     fun lagreSimulering(simulering: LagreSimulering): LagreSimuleringResponse {
-        val sakstype = if (simulering.afpOffentligLivsvarig != null || simulering.afpOffentligTidsbegrenset != null || simulering.serviceberegning != null) SakType.AVTALEFESTET_PENSJON_I_OFFENTLIG_SEKTOR
+        val harOffentligAfp = simulering.afpOffentligLivsvarig != null || simulering.afpOffentligTidsbegrenset != null
+        val sakstype = if (harOffentligAfp || simulering.serviceberegning != null) SakType.AVTALEFESTET_PENSJON_I_OFFENTLIG_SEKTOR
         else SakType.ALDERSPENSJON
 
         val sakId = sakService.hentEllerOpprettSak(sakstype)
         val forbeholdOgKortforbehold = forbeholdClient.fetchForbeholdOgKortforbehold()
         val forbehold = forbeholdOgKortforbehold.forbehold
         val kortforbehold = forbeholdOgKortforbehold.kortforbehold
-        val sendteVilkaar = simulering.simuleringsinformasjon?.sanityVisningsvilkaar.orEmpty()
-        val filteredForbehold = forbehold?.seksjoner?.filter { it.erSynligMed(sendteVilkaar) }
+        val visningsvilkaar = buildSet {
+            addAll(simulering.simuleringsinformasjon?.sanityVisningsvilkaar.orEmpty())
+            if (harOffentligAfp) add(SanityVisningsvilkaar.BEREGNER_AFP_OFFENTLIG)
+        }
+        val filteredForbehold = forbehold?.seksjoner?.filter { it.erSynligMed(visningsvilkaar) }
 
         return client.lagreSimulering(sakId, simulering, ForbeholdInnhold(filteredForbehold ?: emptyList()), kortforbehold)
     }
