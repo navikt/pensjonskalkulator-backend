@@ -9,10 +9,11 @@ object LivsvarigOffentligAfpMapperV4 {
     fun toDtoV4(source: AfpOffentligLivsvarigResult) =
         LivsvarigOffentligAfpResultV4(
             afpInnvilget = source.afpInnvilget,
+            afpStatus = source.afpStatus,
             virkningFom = source.virkningFom,
             maanedligBeloepListe = source.maanedligBeloepListe.map { MaanedligBeloepV4(it.fom, it.beloep) },
             sistBenyttetGrunnbeloep = source.sistBenyttetGrunnbeloep,
             tpNummer = source.tpNummer,
-            tpOrdningNavn = source.tpOrdningNavn
+            tpOrdningNavn = source.tpOrdningNavn,
         )
 }
