@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation
 import mu.KotlinLogging
 import no.nav.pensjon.kalkulator.common.api.ControllerBase
 import no.nav.pensjon.kalkulator.tech.trace.TraceAid
+import no.nav.pensjon.kalkulator.tech.web.BadRequestException
 import no.nav.pensjon.kalkulator.tech.web.EgressException
 import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.fra1963.TjenestepensjonSimuleringService
 import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.fra1963.api.dto.SimuleringOffentligTjenestepensjonSpecV2
@@ -68,7 +69,8 @@ class TjenestepensjonSimuleringController(
     @PostMapping("v3/simuler-oftp/fra-1963")
     @Operation(
         summary = "Simuler offentlig tjenestepensjon hos TP-leverandør bruker er medlem av",
-        description = "Simulerer offentlig tjenestepensjon hos TP-leverandør som har ansvar for brukers tjenestepensjon"
+        description = "Simulerer offentlig tjenestepensjon hos TP-leverandør som har ansvar for brukers tjenestepensjon. " +
+            "Hvis du oppgir inntekt ved helt uttak, må sluttalderen være etter uttaksalderen."
     )
     fun simulerOffentligTjenestepensjonFra1963V3(@RequestBody spec: SimuleringOffentligTjenestepensjonSpecV3): OffentligTjenestepensjonSimuleringResultV3 {
         traceAid.begin()
@@ -77,6 +79,8 @@ class TjenestepensjonSimuleringController(
         return try {
             toDtoV3(timed(service::hentTjenestepensjonSimulering, fromDtoV3(spec), "simulerOffentligTjenestepensjon"))
                 .also { log.debug { "Simuler offentlig tjenestepensjon respons: $it" } }
+        } catch (e: BadRequestException) {
+            badRequest(e)
         } catch (e: EgressException) {
             handleError(e, "V3")!!
         } finally {

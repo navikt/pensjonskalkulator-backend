@@ -3,6 +3,7 @@ package no.nav.pensjon.kalkulator.tjenestepensjonsimulering.fra1963.api.map
 import no.nav.pensjon.kalkulator.general.Alder
 import no.nav.pensjon.kalkulator.general.LoependeInntekt
 import no.nav.pensjon.kalkulator.simulering.PensjonUtil.uttakDato
+import no.nav.pensjon.kalkulator.tech.web.BadRequestException
 import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.fra1963.api.dto.SimuleringOffentligTjenestepensjonSpecV3
 import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.fra1963.api.dto.UtenlandsoppholdV3
 import no.nav.pensjon.kalkulator.tjenestepensjonsimulering.fra1963.SimuleringOffentligTjenestepensjonSpec
@@ -45,12 +46,15 @@ object TjenestepensjonSimuleringSpecMapperV3 {
         }
 
         spec.heltUttak.aarligInntektVsaPensjon?.let {
+            val uttaksalder = mapToAlder(spec.heltUttak.uttaksalder)
+            val sluttalder = mapToAlder(it.sluttAlder)
+            if (!(uttaksalder lessThan sluttalder)) {
+                throw BadRequestException("Sluttalderen for inntekt ved helt uttak må være etter uttaksalderen.")
+            }
+
             inntekter.add(
                 LoependeInntekt(
-                    fom = uttakDato(
-                        spec.foedselsdato,
-                        mapToAlder(spec.heltUttak.uttaksalder)
-                    ),
+                    fom = uttakDato(spec.foedselsdato, uttaksalder),
                     beloep = it.beloep
                 )
             )
@@ -58,7 +62,7 @@ object TjenestepensjonSimuleringSpecMapperV3 {
                 LoependeInntekt(
                     fom = uttakDato(
                         spec.foedselsdato,
-                        mapToAlder(it.sluttAlder)
+                        sluttalder
                     ).plusMonths(1), //sluttAlder er tom, '0' inntekt starter en måned etter
                     beloep = 0
                 )

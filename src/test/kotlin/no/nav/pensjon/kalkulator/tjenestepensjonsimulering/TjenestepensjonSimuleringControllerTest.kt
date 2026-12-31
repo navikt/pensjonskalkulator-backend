@@ -145,6 +145,23 @@ class TjenestepensjonSimuleringControllerTest : FunSpec() {
                 .andExpect(content().json(RESPONSE_BODY_OK_V3))
         }
 
+        listOf(0, 1).forEach { sluttmaaned ->
+            test("simuler offentlig tjenestepensjon V3 avviser sluttalder 67 år og $sluttmaaned måneder ved helt uttak 67 år og 1 måned") {
+                mvc.perform(
+                    post(URL_V3)
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(
+                            REQUEST_BODY_V2.replace(
+                                """"sluttAlder": { "aar": 75, "maaneder": 0 }""",
+                                """"sluttAlder": { "aar": 67, "maaneder": $sluttmaaned }"""
+                            )
+                        )
+                )
+                    .andExpect(status().isBadRequest())
+            }
+        }
+
         listOf(
             Triple(
                 RESULTAT_TEKNISK_FEIL_V2,
